@@ -1,0 +1,24 @@
+name: macOS 探针
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - name: 系统版本
+        run: sw_vers && uname -a
+      - name: CPU
+        run: |
+          sysctl -n machdep.cpu.brand_string
+          sysctl -n hw.ncpu
+          sysctl -n hw.physicalcpu
+      - name: 内存
+        run: |
+          sysctl -n hw.memsize
+          vm_stat | head -5
+      - name: GPU 与硬件总览
+        run: system_profiler SPHardwareDataType SPDisplaysDataType
+      - name: 磁盘
+        run: df -h /
